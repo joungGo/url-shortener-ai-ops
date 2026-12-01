@@ -5,6 +5,7 @@ import re
 import time
 
 from ai_ops.c_recovery_read_timing import phase, github_phase
+from ai_ops.ci_history import PREFIX as CI_PREFIX
 
 
 class ImmutableGitReader:
@@ -56,7 +57,7 @@ class ArchiveBytesReader:
             return self._get(path, **kwargs)
 
     def _get(self, path, **kwargs):
-        immutable = re.fullmatch(r"repos/f-lab-edu/F-Lab-DevOps/actions/artifacts/[1-9][0-9]*/zip", path)
+        immutable = re.fullmatch(re.escape(CI_PREFIX) + r"/artifacts/[1-9][0-9]*/zip", path)
         if not immutable:
             return self.reader.get(path, **kwargs)
         if path in self.cache:

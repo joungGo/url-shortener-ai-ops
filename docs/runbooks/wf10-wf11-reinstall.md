@@ -12,7 +12,7 @@
   - Secret은 stdin 또는 파일 참조로만 만들고, 끝 줄바꿈을 제거한다.
   - 로그와 기록에는 이름·hash·상태만 남긴다.
 - **각 단계는 앞 단계 기록이 있어야 진행한다.** 실패하면 멈춘다. 같은 단계가 2회 실패하면 멈추고 보고한다.
-- 플랫폼(인프라·앱·모니터링·Traefik·Argo CD) 설치는 플랫폼 저장소의 [인프라 재설치 가이드](https://github.com/f-lab-edu/F-Lab-DevOps/blob/main/docs/runbooks/infrastructure-installation-and-validation.md)를 따른다. 이 문서는 그 뒤의 AI 부분만 다룬다.
+- 플랫폼(인프라·앱·모니터링·Traefik·Argo CD) 설치는 플랫폼 저장소의 [인프라 재설치 가이드](https://github.com/joungGo/url-shortener-eks-platform/blob/main/docs/runbooks/infrastructure-installation-and-validation.md)를 따른다. 이 문서는 그 뒤의 AI 부분만 다룬다.
 
 ## 1. 시작 전
 
@@ -23,7 +23,7 @@
    | 용도 | 범위 | 들어가는 Secret |
    |---|---|---|
    | c03 읽기 | fine-grained 토큰, `joungGo/c03-execution-lab` Contents: Read 하나, 짧은 만료 | `ai-ops-recovery-github` |
-   | F-Lab-DevOps Actions 읽기(CI relay) | 정상 CI run·artifact 읽기 | `ai-ops-ci-github` |
+   | 플랫폼 저장소(`url-shortener-eks-platform`) Actions 읽기(CI relay) | 정상 CI run·artifact 읽기 | `ai-ops-ci-github` |
    | C03 writer 앱 개인키 | 운영자 Mac에만 보관. 단기 설치 토큰 발급용 | (S1 직전) `ai-ops-pr-writer` |
    | Slack 서명·봇 토큰 | Slack 앱 | `ai-ops-slack-signing`, `ai-ops-slack-bot` |
 
@@ -40,7 +40,7 @@
 | 3 | **lab 기준선 이미지**를 보존 OCI에서 복원한다 | digest 일치 |
 | 4 | **격리 lab 설치**: `b6_lab.build_lab`으로 manifest를 만들고 `ai-ops/scripts/deploy_b6_lab.py --manifest … --output … --apply`를 실행한다 | Pod 4개 Ready. 운영 앱은 불변, AI 서비스 객체는 있을 때만 불변 확인(PR #86). `api_server_cidrs`에는 kubernetes endpoint IP와 Service IP를 넣는다 |
 | 5 | **lab GitOps 고정**: `lab-target` Application을 c03 정상 revision에 고정하고 수동 sync 1회 | Synced·Healthy, `automated` 없음, lab-api UID 불변 |
-| 6 | **정상 CI 준비**: `ai-ops/scripts/prepare_b6_normal_ci.py --output <prep>.json` → 결과 `rbac`를 server dry-run 후 적용 → F-Lab-DevOps 환경 `ai-ops-normal-ci`에 `NORMAL_CI_BINDING`(binding JSON, stdin)과 `NORMAL_CI_ROLE_ARN` 설정 | binding은 현재 lab Pod UID를 고정한다. lab Pod가 바뀌면 다시 계산한다 |
+| 6 | **정상 CI 준비**: `ai-ops/scripts/prepare_b6_normal_ci.py --output <prep>.json` → 결과 `rbac`를 server dry-run 후 적용 → 플랫폼 저장소 환경 `ai-ops-normal-ci`에 `NORMAL_CI_BINDING`(binding JSON, stdin)과 `NORMAL_CI_ROLE_ARN` 설정 | binding은 현재 lab Pod UID를 고정한다. lab Pod가 바뀌면 다시 계산한다 |
 | 7 | **WF10 입력**(PR #85): `python -m ai_ops.wf10_inputs collect --output facts.json` → `build --facts facts.json --normal-binding <prep>.json --image-proof <반입 증명> --bot-user-id <봇> --alert-channel-id <알림 채널> --output inputs.json` | 수집은 `kubectl get` 5개만. `collector_cidrs`에 Service IP 2개 자동 포함. renderer 검증 통과 후에만 새 파일로 저장 |
 | 8 | **edge·신원**: `python -m ai_ops.wf11_edge --inputs inputs.json --role-arn <wf11_recovery_role_arn> --slack-host <slack 호스트> --output edge.json` → server dry-run → 적용. PVC `ai-ops-data` 적용 | |
 | 9 | **Secret**: `ai-ops-slack-signing`, `ai-ops-slack-bot`, `ai-ops-slack-sender-client`, `ai-ops-recovery-github`, `ai-ops-ci-github` | Actions 읽기 토큰은 읽기 전용 호출 1회로 유효성 확인(값 비출력). 사건 수신 TLS·identity, sender client는 플랫폼 기반 설치에서 만든다 |
@@ -57,7 +57,7 @@
 
 ## 4. 정상 CI 근거
 
-1. `gh workflow run ai-ops-normal-ci.yml -R f-lab-edu/F-Lab-DevOps --ref main`
+1. `gh workflow run ai-ops-normal-ci.yml -R joungGo/url-shortener-eks-platform --ref main`
 2. **사용자가 GitHub 환경 `ai-ops-normal-ci` 승인을 클릭한다.**
 3. 완료 후 15분 안에 WF10 `ci-relay`가 영수증을 받는지 확인한다(로그에 `"normal":{"submitted":1}` 등).
 4. 정상 CI inbox가 `ready`가 되어야 WF07이 복구 diff를 준비할 수 있다. 아니면 WF07은 `normal_ci_history_unavailable`로 안전 중지한다.

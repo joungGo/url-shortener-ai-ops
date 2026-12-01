@@ -69,7 +69,7 @@ def documents():
              "involvedObject": {"namespace": "url-shortener", "kind": "Pod", "name": pod["metadata"]["name"], "uid": "pod-uid"},
              "type": "Warning", "reason": "BackOff", "message": "ImagePullBackOff https://private.invalid/" + SENTINEL,
              "eventTime": "2026-10-16T09:59:59+09:00"}
-    source = {"repoURL": "https://github.com/f-lab-edu/F-Lab-DevOps.git", "path": "url-shortener/url-shortener-chart"}
+    source = {"repoURL": "https://github.com/joungGo/url-shortener-eks-platform.git", "path": "url-shortener/url-shortener-chart"}
     destination = {"server": "https://kubernetes.default.svc", "namespace": "url-shortener"}
     app = {"kind": "Application", "metadata": meta("url-shortener", "app-uid", "argocd"),
            "spec": {"source": source, "destination": destination}, "status": {

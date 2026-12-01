@@ -25,8 +25,8 @@ class Reader:
         self.receipt = receipt
         self.run = {"id": 12345, "run_attempt": 1, "head_sha": "a"*40,
             "head_branch": "main", "path": ".github/workflows/ai-ops-normal-ci.yml",
-            "repository": {"full_name": "f-lab-edu/F-Lab-DevOps", "id": 99},
-            "head_repository": {"full_name": "f-lab-edu/F-Lab-DevOps", "id": 99},
+            "repository": {"full_name": "joungGo/url-shortener-eks-platform", "id": 99},
+            "head_repository": {"full_name": "joungGo/url-shortener-eks-platform", "id": 99},
             "event": "workflow_dispatch", "status": "completed", "conclusion": "success",
             "run_started_at": (receipt.started_at-timedelta(seconds=1)).isoformat(),
             "updated_at": (receipt.finished_at+timedelta(seconds=1)).isoformat()}

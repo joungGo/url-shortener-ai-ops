@@ -94,7 +94,7 @@ def _import_ci_history(builder, workload, application, history):
                 or binding.target.service != "lab-api" or binding.container != "api"
                 or binding.pod_selector != {"app": "lab-api"} or binding.argo.namespace != "argocd"
                 or binding.argo.application != "lab-target" or binding.argo.path != "ai-ops/lab"
-                or binding.argo.repo_url != "https://github.com/f-lab-edu/F-Lab-DevOps.git"
+                or binding.argo.repo_url != "https://github.com/joungGo/url-shortener-eks-platform.git"
                 or not workload.trusted or workload.revision_changed or application is None
                 or workload.deployment["metadata"]["uid"] != rollback.observed.deployment_uid
                 or application["metadata"]["uid"] != rollback.observed.application_uid

@@ -1,5 +1,12 @@
 # 작업 인계 · 2026-11-17 최신 정리
 
+## 2026-12-01 플랫폼 저장소 복사·이전 (Claude)
+
+- 사용자 결정: 조직 저장소 `f-lab-edu/F-Lab-DevOps`를 개인 공개 저장소 `joungGo/url-shortener-eks-platform`으로 **복사**했다(조직 설정상 이전 불가). 브랜치 29개를 커밋 SHA 그대로 옮겼고 이력은 다시 쓰지 않았다. 보존본은 `~/.local/share/url-shortener-ai-ops/repo-copy-20261201/`.
+- **이 PR:** 현재 경로의 저장소 이름을 새 이름으로 바꿨다. workflow 조건·관측 스크립트·정상 CI 실행기·실습 CI·CI 기록 조회·Argo CD 주소·AWS OIDC 신뢰 조건(새 불변 형식 `repo:joungGo@149856960/url-shortener-eks-platform@1478972208:...`)·runbook 명령. 저장된 CI 기록 모델은 옛 이름도 읽는다.
+- **그대로 둔 것:** C단계 전용 코드(C-02·C-04·C-05)와 과거 PR·실행 링크. 단 C-04 ZIP 캐시는 공용 CI 경로 상수를 쓰게 했다(공용 기록 조회가 새 저장소를 읽기 때문).
+- 정상 CI 실행기 8개 파일은 플랫폼 PR과 같은 내용이다. `NORMAL_CI_BINDING`·Argo CD 토큰·Terraform 적용은 다음 설치 때 한다.
+
 ## 2026-11-28 재설치 중 수정: 실행 이미지에 Helm 포함 (Claude)
 
 - PR91 병합 → main `3b450b6`. 실물에서 proxy 수정 확인(CI relay·WF07 읽기 정상).

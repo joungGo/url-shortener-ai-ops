@@ -17,7 +17,7 @@ from ai_ops.contracts import sha256_json
 from ai_ops.incidents import _atomic_write
 from ai_ops.path_policy import permitted_path
 
-REPO = "f-lab-edu/F-Lab-DevOps"
+REPO = "joungGo/url-shortener-eks-platform"
 WORKFLOW = ".github/workflows/ai-ops-lab-ci.yml"
 PATH = "ai-ops/lab/values.yaml"
 APP = "lab-target"

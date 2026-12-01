@@ -14,7 +14,7 @@ ARGO_NAMESPACE = "argocd"
 APPLICATION = "lab-target"
 PROJECT = "b6-lab"
 GITOPS_PATH = "ai-ops/lab"
-REPOSITORY = "https://github.com/f-lab-edu/F-Lab-DevOps.git"
+REPOSITORY = "https://github.com/joungGo/url-shortener-eks-platform.git"
 CONTROLLER = "system:serviceaccount:argocd:argocd-application-controller"
 POLICY = "b6-lab-argo-deployment-scope"
 

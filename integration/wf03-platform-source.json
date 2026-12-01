@@ -1,5 +1,5 @@
 {
-  "repository": "f-lab-edu/F-Lab-DevOps",
+  "repository": "joungGo/url-shortener-eks-platform",
   "revision": "d6c2c8fca50feb8453948be284e7b9b7cccb5284",
   "purpose": "read-only WF-03 local template/event reference checks; no live cutover",
   "files": {

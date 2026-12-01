@@ -22,7 +22,7 @@ from ai_ops.normal_ci_source import SourceRequest
 from ai_ops.path_policy import cli_paths, write_private_json
 
 
-PRODUCTION_LAB_SOURCE = "https://github.com/f-lab-edu/F-Lab-DevOps.git"
+PRODUCTION_LAB_SOURCE = "https://github.com/joungGo/url-shortener-eks-platform.git"
 C03_LAB_SOURCE = "https://github.com/joungGo/c03-execution-lab.git"
 
 
@@ -203,10 +203,10 @@ def run_normal_ci(client, identity, binding, *, sleep=time.sleep, lease_factory=
 
 
 def workflow_identity():
-    if (os.environ.get("GITHUB_REPOSITORY") != "f-lab-edu/F-Lab-DevOps"
+    if (os.environ.get("GITHUB_REPOSITORY") != "joungGo/url-shortener-eks-platform"
             or os.environ.get("GITHUB_REF") != "refs/heads/main"
             or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
-            or os.environ.get("GITHUB_WORKFLOW_REF") != "f-lab-edu/F-Lab-DevOps/"+WORKFLOW+"@refs/heads/main"):
+            or os.environ.get("GITHUB_WORKFLOW_REF") != "joungGo/url-shortener-eks-platform/"+WORKFLOW+"@refs/heads/main"):
         raise ValueError("normal_ci_workflow_scope_rejected")
     return NormalCIIdentity(run_id=os.environ["GITHUB_RUN_ID"], run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],
                             source_revision=os.environ["GITHUB_SHA"])

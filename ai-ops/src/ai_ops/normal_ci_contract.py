@@ -32,7 +32,7 @@ def executor_hash() -> str:
 
 
 class NormalCIIdentity(StrictModel):
-    repository: Literal["f-lab-edu/F-Lab-DevOps"] = "f-lab-edu/F-Lab-DevOps"
+    repository: Literal["joungGo/url-shortener-eks-platform", "f-lab-edu/F-Lab-DevOps"] = "joungGo/url-shortener-eks-platform"
     workflow: Literal[".github/workflows/ai-ops-normal-ci.yml"] = WORKFLOW
     run_id: Identity
     run_attempt: Identity

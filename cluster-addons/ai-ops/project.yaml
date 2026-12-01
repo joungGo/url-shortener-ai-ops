@@ -6,7 +6,7 @@ metadata:
 spec:
   description: AI 운영 조사 진단 리소스만 소유하는 전용 프로젝트
   sourceRepos:
-    - https://github.com/f-lab-edu/F-Lab-DevOps.git
+    - https://github.com/joungGo/url-shortener-eks-platform.git
   destinations:
     - {server: "https://kubernetes.default.svc", namespace: ai-ops}
     - {server: "https://kubernetes.default.svc", namespace: url-shortener}

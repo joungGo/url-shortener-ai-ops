@@ -22,7 +22,7 @@ resource "aws_iam_role" "b6_ci" {
       Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn },
       Condition = { StringEquals = {
         "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com",
-        "token.actions.githubusercontent.com:sub" = "repo:f-lab-edu/F-Lab-DevOps:environment:ai-ops-lab-ci"
+        "token.actions.githubusercontent.com:sub" = "repo:joungGo@149856960/url-shortener-eks-platform@1478972208:environment:ai-ops-lab-ci"
       } }
     }]
   })
