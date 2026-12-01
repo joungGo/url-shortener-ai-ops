@@ -41,13 +41,13 @@ class B6CITest(unittest.TestCase):
 
     def test_non_main_or_automatic_run_rejected_before_commands(self):
         for env in ({'GITHUB_REF':'refs/heads/other'},{'GITHUB_EVENT_NAME':'push'},{'GITHUB_REPOSITORY':'other/repo'}):
-            with patch.dict(os.environ,{'GITHUB_REF':'refs/heads/main','GITHUB_EVENT_NAME':'workflow_dispatch','GITHUB_REPOSITORY':'f-lab-edu/F-Lab-DevOps',**env}),patch('ai_ops.b6_ci.command') as cmd:
+            with patch.dict(os.environ,{'GITHUB_REF':'refs/heads/main','GITHUB_EVENT_NAME':'workflow_dispatch','GITHUB_REPOSITORY':'joungGo/url-shortener-eks-platform',**env}),patch('ai_ops.b6_ci.command') as cmd:
                 with self.assertRaises(ValueError):self.ci.prepare()
                 cmd.assert_not_called()
 
     def test_argo_helm_source_is_accepted_but_extra_options_are_rejected(self):
         app = {'spec': {'project': 'b6-lab',
-            'source': {'repoURL': 'https://github.com/f-lab-edu/F-Lab-DevOps.git',
+            'source': {'repoURL': 'https://github.com/joungGo/url-shortener-eks-platform.git',
                        'path': 'ai-ops/lab', 'targetRevision': 'a'*40},
             'destination': {'server': 'https://kubernetes.default.svc', 'namespace': 'ai-ops-lab'}}}
         with patch.object(self.ci, 'argo', return_value=Mock(stdout=json.dumps(app))):

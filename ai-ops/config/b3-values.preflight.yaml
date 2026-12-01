@@ -30,7 +30,7 @@
           "argo": {
             "namespace": "argocd",
             "application": "url-shortener",
-            "repo_url": "https://github.com/f-lab-edu/F-Lab-DevOps.git",
+            "repo_url": "https://github.com/joungGo/url-shortener-eks-platform.git",
             "path": "url-shortener/url-shortener-chart",
             "destination_server": "https://kubernetes.default.svc"
           },

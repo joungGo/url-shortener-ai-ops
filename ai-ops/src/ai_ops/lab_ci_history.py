@@ -13,7 +13,7 @@ from typing import Annotated, Literal
 from pydantic import Field, StrictBool, StrictInt, StrictStr, model_validator
 
 from ai_ops.ci_history import (
-    GitHubReader, Identity, MAX_RECORD_BYTES, MAX_ZIP_BYTES, PREFIX, REPOSITORY,
+    GitHubReader, Identity, MAX_RECORD_BYTES, MAX_ZIP_BYTES, PREFIX, RECORD_REPOSITORIES, REPOSITORY,
     Revision, _positive,
 )
 from ai_ops.contracts import StrictModel, UTCDateTime, _utc_datetime
@@ -41,7 +41,7 @@ class LabObservation(StrictModel):
 class LabRecord(StrictModel):
     schema_version: Literal[2]
     record_type: Literal["b6_lab_ci_observation"]
-    repository: Literal["f-lab-edu/F-Lab-DevOps"]
+    repository: RECORD_REPOSITORIES
     workflow: Literal[".github/workflows/ai-ops-lab-ci.yml"]
     run_id: Identity
     run_attempt: Identity

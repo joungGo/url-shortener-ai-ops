@@ -25,7 +25,7 @@ class CIHandoff(StrictModel):
     """인증된 큐 작성자가 넣는 자료다. 외부 JSON의 신뢰 선언으로 사용하지 않는다."""
 
     schema_version: Literal[1]
-    repository: Literal["f-lab-edu/F-Lab-DevOps"]
+    repository: Literal["joungGo/url-shortener-eks-platform", "f-lab-edu/F-Lab-DevOps"]
     workflow: Literal[".github/workflows/ai-ops-lab-ci.yml"]
     run_id: Identity
     run_attempt: Identity
@@ -58,7 +58,7 @@ class CIHandoff(StrictModel):
 def pack_history(history: VerifiedLabHistory) -> dict:
     if not isinstance(history, VerifiedLabHistory):
         raise CIInputError("검증된 메모리 내 CI 기록이 필요합니다")
-    value = CIHandoff(schema_version=1, repository="f-lab-edu/F-Lab-DevOps", workflow=WORKFLOW,
+    value = CIHandoff(schema_version=1, repository="joungGo/url-shortener-eks-platform", workflow=WORKFLOW,
         run_id=history.run_id, run_attempt=history.run_attempt, artifact_id=history.artifact_id,
         archive_digest=history.archive_digest, source_revision=history.source_revision,
         records=list(history.parsed())).model_dump(mode="json")

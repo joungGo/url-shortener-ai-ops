@@ -164,7 +164,7 @@ class JobQueue:
                 or binding.container != "api" or binding.pod_selector != {"app": "lab-api"}
                 or binding.argo.namespace != "argocd" or binding.argo.application != "lab-target"
                 or binding.argo.path != "ai-ops/lab"
-                or binding.argo.repo_url != "https://github.com/f-lab-edu/F-Lab-DevOps.git"):
+                or binding.argo.repo_url != "https://github.com/joungGo/url-shortener-eks-platform.git"):
             raise ValueError("CI 접수는 등록된 격리 실습 대상에만 허용됩니다")
         settings.metrics.render("api_latency", binding, dimension=None)
         settings.metrics.render("db_latency", binding, dimension=None)
@@ -211,7 +211,7 @@ class JobQueue:
         params = ['%"ci_history"%']
         if run_id is not None:
             extra = 'AND episode_key=? '
-            params.append(sha256_json({'source': SOURCE, 'repository': 'f-lab-edu/F-Lab-DevOps',
+            params.append(sha256_json({'source': SOURCE, 'repository': 'joungGo/url-shortener-eks-platform',
                                       'workflow': WORKFLOW, 'run_id': run_id, 'run_attempt': run_attempt}))
         self._safe_files()
         db = sqlite3.connect(self.path.as_uri() + "?mode=ro", uri=True, timeout=5)

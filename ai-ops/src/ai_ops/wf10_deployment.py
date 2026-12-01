@@ -581,7 +581,7 @@ def candidate(value):
         if recovery.get('ci_relay') is not None:
             result['recovery']['ci_relay']='normal_ci_receipts_via_egress_proxy'
             result['external_prerequisites']=result['external_prerequisites']+[
-                'CI relay (secret): read-only GitHub token for f-lab-edu/F-Lab-DevOps Actions (runs and artifacts)',
+                'CI relay (secret): read-only GitHub token for joungGo/url-shortener-eks-platform Actions (runs and artifacts)',
                 'normal CI: AI root enable_b6_normal_ci, normal-CI RBAC and ai-ops-normal-ci environment variables; each run needs the GitHub environment approval in the UI',
                 'run normal CI after the lab Pods are final (the binding pins Pod UIDs); the relay accepts runs completed within 15 minutes']
             result['residual_risks']=result['residual_risks']+[

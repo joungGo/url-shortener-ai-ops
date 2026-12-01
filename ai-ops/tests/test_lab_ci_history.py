@@ -158,7 +158,7 @@ class LabCIHistoryTest(unittest.TestCase):
         binding = doc["bindings"][0]
         binding["target"].update(cluster_id="urlshortener", environment="practice", namespace="ai-ops-lab", workload="lab-api", service="lab-api")
         binding["pod_selector"] = {"app": "lab-api"}
-        binding["argo"].update(namespace="argocd", application="lab-target", path="ai-ops/lab", repo_url="https://github.com/f-lab-edu/F-Lab-DevOps.git")
+        binding["argo"].update(namespace="argocd", application="lab-target", path="ai-ops/lab", repo_url="https://github.com/joungGo/url-shortener-eks-platform.git")
         settings = replace(settings, bindings=BindingRegistry.model_validate(doc))
         history = self.verify()
         rollback = history.parsed()[1]

@@ -125,7 +125,7 @@ def build_lab(inputs: LabInputs, *, password: str | None = None) -> dict:
         "kubernetes_connection": "lab-kubernetes", "prometheus_connection": "lab-prometheus",
         # 없는 Argo Application은 missing으로 남기며 가짜 배포 이력을 만들지 않는다.
         "argo": {"namespace": NAMESPACE, "application": "lab-target",
-                 "repo_url": "https://github.com/f-lab-edu/F-Lab-DevOps.git", "path": "ai-ops/lab"},
+                 "repo_url": "https://github.com/joungGo/url-shortener-eks-platform.git", "path": "ai-ops/lab"},
         "routes": ["/items", "/items/{item_id}", "/items/_db"],
         "operations": ["select_one", "select_all", "insert", "delete"]}]})
     runtime = BRuntime.model_validate({"schema_version": 1, "connections": {

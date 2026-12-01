@@ -5,7 +5,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
-LEGACY = 'f-lab-edu/F-Lab-DevOps'
+PLATFORM = 'joungGo/url-shortener-eks-platform'
 
 def yaml_file(path):
     return json.loads(subprocess.check_output(['ruby','-rjson','-ryaml','-e',
@@ -17,7 +17,7 @@ def main():
     config=json.loads((ROOT/'integration/platform-source.json').read_text())
     workflow=yaml_file(ROOT/'.github/workflows/ai-ops-ci.yml')
     assert workflow['permissions']=={'contents':'read'}
-    assert config['active_control_repository']==LEGACY
+    assert config['active_control_repository']==PLATFORM
     assert config['live_control_cutover']=='pending_reinstallation_review'
     checkouts=[s['with'] for s in workflow['jobs']['contracts']['steps']
                if s.get('with',{}).get('repository')==config['repository']]
@@ -27,9 +27,9 @@ def main():
     assert set(checkouts[0]['sparse-checkout'].split())==set(config['paths'])
     for filename in ['ai-ops-lab-ci.yml','ai-ops-normal-ci.yml','ai-ops-c2-rollback.yml','ai-ops-c4-ready-rollback.yml']:
         jobs=yaml_file(ROOT/'.github/workflows'/filename)['jobs']
-        assert all(j.get('if')==f"github.repository == '{LEGACY}' && github.ref == 'refs/heads/main'" for j in jobs.values()),filename
+        assert all(j.get('if')==f"github.repository == '{PLATFORM}' && github.ref == 'refs/heads/main'" for j in jobs.values()),filename
     image=yaml_file(ROOT/'.github/workflows/ai-ops-image.yml')['jobs']['image']
-    assert image['if']=="${{ !inputs.publish || github.repository == '"+LEGACY+"' }}"
+    assert image['if']=="${{ !inputs.publish || github.repository == '"+PLATFORM+"' }}"
     for path in (ROOT/'.github/workflows').glob('*.yml'):
         for job in yaml_file(path)['jobs'].values():
             for step in job.get('steps',[]):

@@ -6,7 +6,7 @@ metadata:
 spec:
   project: ai-ops
   source:
-    repoURL: https://github.com/f-lab-edu/F-Lab-DevOps.git
+    repoURL: https://github.com/joungGo/url-shortener-eks-platform.git
     # chart가 포함된 검토 완료 커밋의 전체 SHA로 교체해야 동기화할 수 있다.
     targetRevision: REPLACE_WITH_REVIEWED_COMMIT_SHA
     path: ai-ops/chart

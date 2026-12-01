@@ -9,7 +9,7 @@ concurrency:
 jobs:
   observe:
     # 기존 플랫폼 실행 계약은 새 저장소에서 기동하지 않는다.
-    if: github.repository == 'f-lab-edu/F-Lab-DevOps' && github.ref == 'refs/heads/main'
+    if: github.repository == 'joungGo/url-shortener-eks-platform' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: ai-ops-normal-ci

@@ -1,6 +1,6 @@
 # 플랫폼과 AI의 연결 계약
 
-AI 구현·테스트·모델/규칙 조사·전용 chart와 AI Terraform root의 코드 기준은 이 저장소다. 운영 앱·RDS/EKS/VPC·운영 GitOps는 `f-lab-edu/F-Lab-DevOps`, 장애/복구 PR 대상은 기존 `joungGo/c03-execution-lab`이 소유한다.
+AI 구현·테스트·모델/규칙 조사·전용 chart와 AI Terraform root의 코드 기준은 이 저장소다. 운영 앱·RDS/EKS/VPC·운영 GitOps는 `joungGo/url-shortener-eks-platform`(2026-12-01 `f-lab-edu/F-Lab-DevOps`에서 복사·이전), 장애/복구 PR 대상은 기존 `joungGo/c03-execution-lab`이 소유한다.
 
 - 이미지: 이 저장소의 검토된 commit → AI 이미지 빌드/검사 → 검증된 digest → 플랫폼 Helm 입력. 앱 이미지는 플랫폼 소유다.
 - 관측: 플랫폼의 정제 CI artifact·현재 binding/Pod identity → AI 조사 worker. 기존 repository literal은 신뢰 경계로 유지하며 새 코드 저장소 이름으로 일괄 치환하지 않는다.

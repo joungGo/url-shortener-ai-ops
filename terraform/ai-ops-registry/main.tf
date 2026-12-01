@@ -56,7 +56,7 @@ resource "aws_iam_role" "ai_ops_image" {
       Condition = { StringEquals = {
         "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
         # 이 GitHub environment에는 main만 허용하는 배포 규칙·검토자를 별도로 설정해야 한다.
-        "token.actions.githubusercontent.com:sub" = "repo:f-lab-edu/F-Lab-DevOps:environment:ai-ops-image"
+        "token.actions.githubusercontent.com:sub" = "repo:joungGo@149856960/url-shortener-eks-platform@1478972208:environment:ai-ops-image"
       } }
     }]
   })

@@ -56,7 +56,7 @@ aws iam list-role-policies --role-name urlshortener-practice-ai-ops-image-role \
   --query PolicyNames --output text
 aws s3api head-object --bucket "$STATE_BUCKET" --key "$AI_STATE_KEY" \
   --query '[ContentLength,VersionId]' --output text
-gh variable list --repo f-lab-edu/F-Lab-DevOps --env ai-ops-image
+gh variable list --repo joungGo/url-shortener-eks-platform --env ai-ops-image
 ```
 
 `state list`의 `data.aws_iam_openid_connect_provider.github`는 조회용이며, managed resource는 네 개여야 한다. GitHub environment의 `AI_OPS_AWS_ACCOUNT_ID`·`AI_OPS_AWS_REGION`·`AI_OPS_ECR_REPOSITORY`·`AI_OPS_IMAGE_ROLE_ARN`을 Terraform output과 비교한다. ECR 재생성은 과거 이미지를 복구하지 않는다. 이미지 빌드·등록은 `main`에 workflow가 포함된 후 사용자 주도 별도 단계이며, 성공한 digest를 확인하기 전에는 AI 이미지 배포 완료로 기록하지 않는다.

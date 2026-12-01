@@ -83,7 +83,7 @@ class CIRelayRenderTest(unittest.TestCase):
         self.assertEqual(self.policy(self.result, '-egress'), self.policy(plain, '-egress'))
         self.assertEqual(self.result['recovery']['ci_relay'], 'normal_ci_receipts_via_egress_proxy')
         self.assertTrue(any('artifact storage' in x for x in self.result['residual_risks']))
-        self.assertTrue(any('F-Lab-DevOps Actions' in x for x in self.result['external_prerequisites']))
+        self.assertTrue(any('url-shortener-eks-platform Actions' in x for x in self.result['external_prerequisites']))
 
     def test_input_validation(self):
         cases = {

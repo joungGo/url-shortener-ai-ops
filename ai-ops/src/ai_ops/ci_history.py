@@ -22,7 +22,9 @@ from ai_ops.c_recovery_read_timing import read_timeout
 from ai_ops.evidence import _json_object
 
 
-REPOSITORY = "f-lab-edu/F-Lab-DevOps"
+REPOSITORY = "joungGo/url-shortener-eks-platform"
+# 이전 전에 옛 저장소에서 만든 기록도 읽을 수 있게 한다. API 조회와 실행 주체 검사는 REPOSITORY만 쓴다.
+RECORD_REPOSITORIES = Literal["joungGo/url-shortener-eks-platform", "f-lab-edu/F-Lab-DevOps"]
 WORKFLOW = ".github/workflows/ci-cd.yml"
 PREFIX = f"repos/{REPOSITORY}/actions"
 LAB_RUNS_PATH = PREFIX + "/workflows/ai-ops-lab-ci.yml/runs?branch=main&event=workflow_dispatch&status=completed&per_page=20"
@@ -53,7 +55,7 @@ class ObservedDeployment(StrictModel):
 class DeploymentObservation(StrictModel):
     schema_version: Literal[1]
     record_type: Literal["deployment_observation"]
-    repository: Literal["f-lab-edu/F-Lab-DevOps"]
+    repository: RECORD_REPOSITORIES
     run_id: Identity
     run_attempt: Identity
     source_revision: Revision | None

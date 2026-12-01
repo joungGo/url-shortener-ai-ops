@@ -204,9 +204,9 @@ class NormalCITest(unittest.TestCase):
             with self.assertRaises(ValueError): NormalCIBinding.model_validate(value)
 
     def test_workflow_identity_rejects_branch_event_and_wrong_workflow(self):
-        env = {"GITHUB_REPOSITORY": "f-lab-edu/F-Lab-DevOps", "GITHUB_REF": "refs/heads/main",
+        env = {"GITHUB_REPOSITORY": "joungGo/url-shortener-eks-platform", "GITHUB_REF": "refs/heads/main",
                "GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_WORKFLOW_REF":
-               "f-lab-edu/F-Lab-DevOps/.github/workflows/ai-ops-normal-ci.yml@refs/heads/main",
+               "joungGo/url-shortener-eks-platform/.github/workflows/ai-ops-normal-ci.yml@refs/heads/main",
                "GITHUB_RUN_ID": "12345", "GITHUB_RUN_ATTEMPT": "1", "GITHUB_SHA": "a"*40}
         with patch.dict(os.environ, env): self.assertEqual(workflow_identity(), self.identity)
         for key, value in (("GITHUB_REF", "refs/heads/topic"), ("GITHUB_EVENT_NAME", "pull_request"),

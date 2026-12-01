@@ -5,7 +5,7 @@
 ## 1. 저장소 개요
 
 - **무엇을 담는가:** URL 단축 플랫폼의 운영 증거 검증, 규칙·AI 조사, 제한된 복구 제안과 검증 코드를 관리하는 **독립 공개(PUBLIC) 저장소**다. 2026-11-26 사용자 결정으로 공개로 바꿨다(비공개 무료 요금제의 Actions 한도 때문에 이미지 빌드가 막혔다).
-- **어디서 왔는가:** 플랫폼 저장소 `f-lab-edu/F-Lab-DevOps`의 AI 경로 이력을 보존한 채 분리했다. 대응 관계는 [`docs/repository-extraction.json`](repository-extraction.json)에 있다.
+- **어디서 왔는가:** 플랫폼 저장소 `f-lab-edu/F-Lab-DevOps`의 AI 경로 이력을 보존한 채 분리했다. 플랫폼 저장소는 2026-12-01 `joungGo/url-shortener-eks-platform`로 복사·이전했다(커밋 SHA 동일). 대응 관계는 [`docs/repository-extraction.json`](repository-extraction.json)에 있다.
 - **무엇을 담지 않는가:** 원문 비밀값, 개인 사건 백업, Terraform state는 저장소에 넣지 않는다. 운영 배포 workflow도 플랫폼 저장소에 남아 있다.
 - **어떻게 변경하는가:** PR 단위로만 한다. 정확한 head에서 PR CI가 성공한 뒤 head를 고정해 squash 병합하고, 병합 후 main CI를 확인한다.
   - 공개 저장소라 branch protection을 쓸 수 있지만, 지금 main에는 설정돼 있지 않다(2026-11-27 조회). 그래서 이 절차는 강제 보호가 아니라 **운영 규칙**으로 지킨다. 보호 설정은 사용자가 정한다.
